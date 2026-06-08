@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   Custom CSS variables
+   ───────────────────────────────────────────── */
+:root {
+  --color-void-950:   #02020a;
+  --color-void-900:   #06060f;
+  --color-void-800:   #0c0c1a;
+  --color-neon-cyan:  #00ffe1;
+  --color-neon-purple:#a855f7;
+  --color-neon-pink:  #ec4899;
+  --color-neon-gold:  #f59e0b;
+}
+
+/* ─────────────────────────────────────────────
+   Base resets
+   ───────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-void-900); }
+::-webkit-scrollbar-thumb { background: rgba(168,85,247,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(168,85,247,0.6); }
+
+/* ─────────────────────────────────────────────
+   Typography
+   ───────────────────────────────────────────── */
+.font-display { font-family: var(--font-syne), sans-serif; }
+.font-body    { font-family: var(--font-dm-sans), sans-serif; }
+
+/* ─────────────────────────────────────────────
+   Glassmorphism utilities
+   ───────────────────────────────────────────── */
+@layer components {
+  .glass {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .glass-strong {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .neon-border {
+    border: 1px solid rgba(0,255,225,0.2);
+    box-shadow: 0 0 20px rgba(0,255,225,0.05), inset 0 0 20px rgba(0,255,225,0.02);
+  }
+
+  .neon-border:hover {
+    border-color: rgba(0,255,225,0.4);
+    box-shadow: 0 0 30px rgba(0,255,225,0.15), inset 0 0 30px rgba(0,255,225,0.05);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #00ffe1, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 0%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.03) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* Waveform bars */
+  .waveform-bar {
+    display: inline-block;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #00ffe1, #a855f7);
+    transform-origin: bottom;
+    animation: waveform 1.2s ease-in-out infinite;
+  }
+
+  .waveform-bar:nth-child(2) { animation-delay: 0.1s; }
+  .waveform-bar:nth-child(3) { animation-delay: 0.2s; }
+  .waveform-bar:nth-child(4) { animation-delay: 0.3s; }
+  .waveform-bar:nth-child(5) { animation-delay: 0.15s; }
+  .waveform-bar:nth-child(6) { animation-delay: 0.25s; }
+  .waveform-bar:nth-child(7) { animation-delay: 0.05s; }
+  .waveform-bar:nth-child(8) { animation-delay: 0.35s; }
+}
+
+/* ─────────────────────────────────────────────
+   Range input custom styling
+   ───────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #00ffe1;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0,255,225,0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #00ffe1;
+  cursor: pointer;
+}
+
+/* ─────────────────────────────────────────────
+   Selection colors
+   ───────────────────────────────────────────── */
+::selection {
+  background: rgba(0,255,225,0.2);
+  color: #fff;
+}
